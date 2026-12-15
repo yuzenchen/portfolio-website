@@ -11,7 +11,7 @@ interface Lane {
 }
 
 /**
- * Hero race. Both lanes start together; each runs for its own measured
+ * The race (automation section). Both lanes start together; each runs for its own measured
  * reconciliation time scaled by MS_PER_MINUTE, so the automated lane
  * finishes at exactly one sixth of the manual one. The clocks are static
  * (they always show the measured result); only the bars and step lists

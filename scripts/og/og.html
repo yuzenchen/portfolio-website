@@ -62,18 +62,18 @@
         border-radius: 18px;
         padding: 26px 32px;
         display: grid;
-        gap: 18px;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 32px;
       }
-      .row-head {
-        display: flex; justify-content: space-between; align-items: baseline;
-        margin-bottom: 10px;
+      .domain {
+        display: flex; align-items: center; gap: 14px;
+        font-family: var(--mono); font-weight: 600; font-size: 20px; line-height: 1.2;
+        color: var(--soft); white-space: nowrap;
       }
-      .label { font-size: 20px; font-weight: 700; color: var(--soft); }
-      .value { font-family: var(--mono); font-weight: 600; font-size: 28px; line-height: 1; color: var(--soft); }
-      .auto .label, .auto .value { color: var(--mint); }
-      .bar { height: 12px; border-radius: 999px; }
-      .manual .bar { width: 100%; background: var(--rule-strong); }
-      .auto .bar { width: calc(100% / 6); background: var(--mint); }
+      .domain::before {
+        content: ''; width: 10px; height: 10px; border-radius: 3px;
+        background: var(--mint); flex: none;
+      }
       .caption {
         position: absolute; right: 4px; bottom: -30px;
         font-family: var(--mono); font-weight: 500; font-size: 16px; color: var(--muted);
@@ -86,27 +86,23 @@
         <img src="../../public/logo.png" alt="" />
         <div>
           <div class="brand-name">Yuzen Chen</div>
-          <div class="brand-tag">流程自動化 × 系統開發</div>
+          <div class="brand-tag">基礎架構 × 資料庫 × 維運</div>
         </div>
       </div>
 
       <h1 class="headline">
-        <span>員工每天重複做的事，</span>
-        <span class="accent">交給系統自動完成。</span>
+        <span>專案缺技術人力的那一段，</span>
+        <span class="accent">我來補上。</span>
       </h1>
 
       <div class="compare-wrap">
         <div class="panel">
-          <div class="row manual">
-            <div class="row-head"><span class="label">人工處理</span><span class="value">2 小時</span></div>
-            <div class="bar"></div>
-          </div>
-          <div class="row auto">
-            <div class="row-head"><span class="label">系統自動</span><span class="value">20 分鐘</span></div>
-            <div class="bar"></div>
-          </div>
+          <div class="domain">基礎架構遷移</div>
+          <div class="domain">資料庫搬遷</div>
+          <div class="domain">監控與自動化維運</div>
+          <div class="domain">資安</div>
         </div>
-        <div class="caption">Wama' House 實測 · yuzen.tw</div>
+        <div class="caption">12 年維運經驗 · 遠端作業 · 白牌交付 · yuzen.tw</div>
       </div>
     </div>
   </body>

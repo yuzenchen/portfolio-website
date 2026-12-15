@@ -16,9 +16,8 @@ export function countValue(from: number, to: number, t: number): number {
 
 /**
  * Results row: the first card counts down from the old reconciliation time
- * to the new one, once. On a wide screen the card is already in view at load,
- * while the visitor is still watching the hero race, so the count waits until
- * it is "armed" by whichever comes first: the visitor's first scroll, the
+ * to the new one, once. The card sits beside the race, so the count waits
+ * until it is "armed" by whichever comes first: the visitor's first scroll, the
  * race finishing (race:finished on [data-race]), or an 8 s fallback. It plays
  * when armed and the card is at least 60% in view. With JS and motion
  * allowed it shows the old figure from boot until then. The markup

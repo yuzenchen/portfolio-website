@@ -1,0 +1,37 @@
+---
+/* How the work is set up. Parallel terms, not steps: no numbers, no track. */
+const terms = [
+  {
+    title: '合作交付',
+    desc: '可以白牌方式合作，文件與報告使用貴公司的格式和品牌，由貴公司面對客戶。',
+  },
+  {
+    title: '遠端協作',
+    desc: '配合公司政策作業。',
+  },
+  {
+    title: '依專案或人天報價',
+    desc: '先看專案文件和範圍，再提供工時評估與報價。',
+  },
+  {
+    title: '技術完整性',
+    desc: '評估、執行、驗證和交付文件都由我負責處理。',
+  },
+];
+---
+<section id="engage">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2>合作方式</h2>
+  </div>
+  <div class="engage-panel">
+    <ul class="engage-list">
+      {terms.map(({ title, desc }) => (
+        <li class="engage-item">
+          <h3 class="engage-title">{title}</h3>
+          <p class="engage-desc">{desc}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

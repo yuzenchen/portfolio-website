@@ -1,0 +1,201 @@
+---
+/**
+ * Enterprise automation: everything for businesses (not SI vendors) in one
+ * section — the measured race and results, the Wama' House case, services,
+ * other work, FAQ, and how a project runs. Subsections are .auto-block divs
+ * so the in-page anchors #case and #faq keep working.
+ */
+import Race from './Race.astro';
+import Results from './Results.astro';
+import Portfolio from './Portfolio.astro';
+import OrderFlow from './anim/OrderFlow.astro';
+import Monitor from './anim/Monitor.astro';
+
+/* Screenshots open in the shared lightbox (src/scripts/lightbox.ts). Each one
+   is a plain link to the image file, so without JS the click still shows it. */
+const mainShot = {
+  src: '/case-dashboard.jpg',
+  label: '營運 Dashboard',
+  alt: "Wama' House 營運 Dashboard 截圖",
+};
+
+const sideShots = [
+  { src: '/case-orders.jpg', label: '訂單 / 物流', alt: '訂單與物流管理畫面截圖' },
+  { src: '/case-inventory.jpg', label: '庫存管理', alt: '庫存管理畫面截圖' },
+];
+
+const services = [
+  {
+    title: '流程自動化',
+    desc: '把對帳、排程、資料轉換這類重複作業交給系統，員工的時間回到需要判斷的事情上。',
+    chips: ['付款對帳', '排程與批次作業', '系統之間的資料串接'],
+  },
+  {
+    title: '系統與網站開發',
+    desc: '從形象官網到含金流、物流的完整電商系統，設計、開發、上線、維護都由我負責。',
+    chips: ['客製開發', '手機版完整支援', 'LINE Pay 金流', '7-11 超商取貨'],
+  },
+];
+
+const steps = ['免費諮詢 15 分鐘', '需求訪談與流程圖', '開發與測試', '上線與維護'];
+---
+<section id="automation">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <h2>企業自動化</h2>
+  </div>
+  <p class="auto-lead">不是 SI 廠商，而是想把公司裡的重複作業自動化？這一段是給您的。</p>
+
+  <div class="auto-demo">
+    <Race />
+    <Results />
+  </div>
+
+  <div id="case" class="auto-block">
+    <div class="case-title">
+      <h3 class="auto-title">Wama&#39; House 寵物零食電商</h3>
+      <span class="case-status">已上線營運中</span>
+    </div>
+    <p class="case-lead">從零打造的完整電商系統。老闆現在不用自己對帳，也不用手動開寄件單。</p>
+
+    <div class="bento">
+      <div class="bento-row bento-row--top">
+        <div class="bento-card bento-card--shots bento-card--main">
+          <a href={mainShot.src} class="shot-link" data-lightbox data-label={mainShot.label}>
+            <img src={mainShot.src} alt={mainShot.alt} loading="lazy" decoding="async" />
+            <!-- The image alt already names the shot; these two are visual only -->
+            <span class="shot-zoom" aria-hidden="true">點擊放大</span>
+            <span class="shot-label" aria-hidden="true">{mainShot.label}</span>
+          </a>
+        </div>
+
+        <div class="bento-card">
+          <svg class="bento-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></svg>
+          <h4>帳，系統自己對</h4>
+          <dl class="ba">
+            <div class="ba-item">
+              <dt class="ba-label">原本</dt>
+              <dd class="ba-text">匯出明細、逐筆比對、手動更正，每次約 2&nbsp;小時。</dd>
+            </div>
+            <div class="ba-item ba-item--now">
+              <dt class="ba-label">現在</dt>
+              <dd class="ba-text">系統定時檢查未完成的付款，自動向 LINE Pay 查詢並更正訂單，20&nbsp;分鐘完成。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="bento-row bento-row--bottom">
+        <div class="bento-card">
+          <svg class="bento-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z" /><path d="M3 8l9 5 9-5" /><path d="M12 13v8" /></svg>
+          <h4>貨，一鍵就能出</h4>
+          <dl class="ba">
+            <div class="ba-item">
+              <dt class="ba-label">原本</dt>
+              <dd class="ba-text">每張超商寄件單手動建立，物流進度另外查。</dd>
+            </div>
+            <div class="ba-item ba-item--now">
+              <dt class="ba-label">現在</dt>
+              <dd class="ba-text">後台一鍵產出 7-11 寄件單，物流狀態自動更新到訂單。</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="bento-card">
+          <svg class="bento-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><path d="M15 14.5c3 0 5.5 2.2 5.5 5.5" /></svg>
+          <h4>三種角色，一套系統</h4>
+          <p class="bento-text">一般客人直接下單，經銷商有專屬的組合包與批量訂貨頁，老闆在後台管理商品、定價、訂單和團購。</p>
+        </div>
+
+        <div class="bento-card bento-card--shots bento-card--side">
+          {sideShots.map(({ src, label, alt }) => (
+            <a href={src} class="shot-link" data-lightbox data-label={label}>
+              <img src={src} alt={alt} loading="lazy" decoding="async" />
+              <span class="shot-zoom" aria-hidden="true">點擊放大</span>
+              <span class="shot-label" aria-hidden="true">{label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <a href="https://umimididi.com" target="_blank" rel="noopener noreferrer" class="case-link">
+      查看線上網站（Wama&#39; House 官方商店）↗
+    </a>
+  </div>
+
+  <div class="auto-block">
+    <h3 class="auto-title">服務項目</h3>
+    <ul class="svc-lanes">
+      {services.map(({ title, desc, chips }) => (
+        <li class="svc-lane">
+          <h4 class="svc-title">{title}</h4>
+          <p class="svc-desc">{desc}</p>
+          <ul class="svc-stations">
+            {chips.map((c) => <li><span>{c}</span></li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <Portfolio />
+
+  <div id="faq" class="auto-block">
+    <h3 class="auto-title">常見問題</h3>
+    <div class="faq">
+      <article class="faq-item">
+        <h4 class="faq-q"><span class="faq-mark">Q</span>我不懂技術，要怎麼跟您溝通？</h4>
+        <p class="faq-a">
+          您不需要懂程式。訪談後您會拿到一份白話文流程圖，每個步驟做什麼、誰會收到通知都寫清楚，您確認後我才開始開發。
+        </p>
+        <figure class="faq-fig">
+          <div class="anim-wrap">
+            <OrderFlow />
+            <!-- Phones only (hidden by CSS above 768px): the diagram sits still
+                 until this is tapped, then runs the timeline once. -->
+            <button type="button" class="anim-play" aria-label="播放訂單流程動畫">
+              <span class="anim-play-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M5.5 3.5v9l7-4.5z" /></svg></span>
+            </button>
+          </div>
+          <figcaption>訪談後您會拿到的流程圖：每個步驟做什麼、誰會收到通知，一眼看完。</figcaption>
+        </figure>
+      </article>
+
+      <article class="faq-item">
+        <h4 class="faq-q"><span class="faq-mark">Q</span>系統上線後壞掉怎麼辦？</h4>
+        <p class="faq-a">
+          專案包含維護與監控。系統全天候自動檢查，一有異常就透過 LINE 和 Email 通知，通常我會比您先發現問題。
+        </p>
+        <figure class="faq-fig">
+          <div class="anim-wrap">
+            <Monitor />
+            <button type="button" class="anim-play" aria-label="播放監控報錯動畫">
+              <span class="anim-play-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M5.5 3.5v9l7-4.5z" /></svg></span>
+            </button>
+          </div>
+          <figcaption>服務出狀況時，監控會比您先發現，並自動通報到 LINE 與 Email。</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+
+  <div class="auto-block auto-steps">
+    <h3 class="auto-title">合作流程</h3>
+    {/* Each arrow trails its step inside the li, so a wrapped line never
+        starts with one and the list stays valid HTML. */}
+    <ol class="auto-flow">
+      {steps.map((s, i) => (
+        <li>{s}{i < steps.length - 1 && <span class="auto-flow-arrow" aria-hidden="true">→</span>}</li>
+      ))}
+    </ol>
+    <a href="#contact" class="btn-primary" data-booking>免費諮詢 15&nbsp;分鐘</a>
+  </div>
+</section>
+
+<dialog id="shot-lightbox" class="lightbox" aria-label="截圖預覽">
+  <button type="button" class="lightbox-close" data-close-lightbox aria-label="關閉"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
+  <!-- No src until a screenshot is opened; lightbox.ts sets it -->
+  <img id="lightbox-img" alt="" />
+  <span id="lightbox-caption" class="lightbox-caption"></span>
+</dialog>

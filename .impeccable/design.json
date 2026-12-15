@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-12T00:00:00Z",
+  "generatedAt": "2026-12-15T00:00:00Z",
   "title": "Design System: yuzen.tw",
   "extensions": {
     "colorMeta": {
@@ -153,7 +153,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero headline only: two ten-glyph lines that never wrap inside themselves, the second in mint. clamp(26px, 8.5vw, 52px) below 1024px; sized from the copy column (clamp(40px, …, 52px)) from 1024px."
+        "purpose": "Hero headline only: two lines (專案缺技術人力的那一段， / 我來補上。) that never wrap inside a term, the second in mint. clamp(20px, 6.4vw, 52px) below 1024px; sized from the copy column (clamp(36px, …, 52px)) from 1024px."
       },
       "headline": {
         "displayName": "Headline",
@@ -161,11 +161,11 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Service names (22px), case title (26px), bento card titles (22px), process step titles (18px), FAQ questions (20px), other-work titles (18px)."
+        "purpose": "Hero board scope (700, 20px), project card titles (900, 20px), skill and service names (22px), automation subsection titles (900, 24px), bento card titles (22px), engage term titles (700, 18px), FAQ questions (20px), other-work titles (18px)."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Hero description and case lead (17px, Soft Ink); bento and 原本/現在 text (15px)."
+        "purpose": "Hero description, automation lead and case lead (17px, Soft Ink); project card text, bento and 原本/現在 text (15px); engage descriptions (14.5px, Muted Ink)."
       },
       "body-sm": {
         "displayName": "Body Small",
@@ -173,7 +173,7 @@
       },
       "label": {
         "displayName": "Mono Label",
-        "purpose": "Nav tagline, race captions, 原本/現在 labels, process step numbers, form labels, chips, captions, footer."
+        "purpose": "Nav tagline, hero board head, sector and tag lines, race captions, 原本/現在 and 我負責 labels, form labels, chips, captions, footer."
       },
       "numeral": {
         "displayName": "Clock Numeral",
@@ -185,14 +185,14 @@
       },
       "section-numeral": {
         "displayName": "Section Numeral",
-        "purpose": "Outlined 01 to 05 section numbers; transparent fill, 1.5px mint stroke."
+        "purpose": "Outlined 01 to 06 section numbers (合作專案, 我能補上的技術, 合作方式, 關於我, 企業自動化, contact stamp); transparent fill, 1.5px mint stroke."
       }
     },
     "shadows": [
       {
         "name": "hard-mint-offset",
         "value": "4px 4px 0 #1d5c47",
-        "purpose": "Filled mint primary pills only (hero and contact 免費諮詢 15 分鐘, process 預約諮詢, booking submit)."
+        "purpose": "Filled mint primary pills only (hero and contact 洽談合作, automation 免費諮詢 15 分鐘, booking submit)."
       },
       {
         "name": "dialog-backdrop",
@@ -241,17 +241,12 @@
       {
         "name": "phone",
         "value": "768px",
-        "purpose": "One-column sections, 22px gutters, nav links on a second row."
-      },
-      {
-        "name": "process-vertical",
-        "value": "900px",
-        "purpose": "Process track turns into a vertical timeline."
+        "purpose": "One-column sections, 22px gutters, nav links on a second row; engage terms stack with dashed dividers."
       },
       {
         "name": "desktop",
         "value": "1024px",
-        "purpose": "Hero is two columns (copy beside the race) from 1024px up; the case bento top row stacks at 1024px and below."
+        "purpose": "Hero is two columns (copy beside the project board) from 1024px up, and the engage terms sit in four columns (two by two below); the case bento top row stacks at 1024px and below."
       }
     ],
     "shareImage": {
@@ -267,8 +262,8 @@
       "name": "Primary Pill",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Filled mint pill with the hard mint offset; with data-booking it opens the booking dialog.",
-      "html": "<a href=\"#\" class=\"ds-btn-primary\" data-booking>免費諮詢 15 分鐘</a>",
+      "description": "Filled mint pill with the hard mint offset (hero and contact 洽談合作, automation 免費諮詢 15 分鐘); with data-booking it opens the booking dialog.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\" data-booking>洽談合作</a>",
       "css": ".ds-btn-primary { display: inline-block; padding: 14px 28px; background: var(--accent, #45d6a8); color: var(--bg, #0d1117); font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; border-radius: 999px; box-shadow: 4px 4px 0 var(--accent-shadow, #1d5c47); transition: filter 0.15s; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #45d6a8); outline-offset: 2px; }"
     },
     {
@@ -276,7 +271,7 @@
       "kind": "link",
       "refersTo": "text-link",
       "description": "The hero's secondary action beside the primary pill: Ink text with a Strong Rule underline that turns mint on hover and focus.",
-      "html": "<a href=\"#\" class=\"ds-text-link\">看實際案例 →</a>",
+      "html": "<a href=\"#\" class=\"ds-text-link\">看進行中的專案 →</a>",
       "css": ".ds-text-link { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 16px; color: var(--text, #e6edf3); text-decoration: none; border-bottom: 1px solid var(--border-hover, #3a4a5c); transition: border-color 0.15s; } .ds-text-link:hover, .ds-text-link:focus-visible { border-bottom-color: var(--accent, #45d6a8); } .ds-text-link:focus-visible { outline: 2px solid var(--accent, #45d6a8); outline-offset: 2px; }"
     },
     {
@@ -291,7 +286,7 @@
       "name": "Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Mono pills for parallel items; the accent variant marks Taiwan-specific integrations only.",
+      "description": "Mono pills for parallel items; the accent variant marks Taiwan-specific integrations only. The status badge marks 進行中 projects and the live 已上線營運中 case.",
       "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">前後端客製開發</span><span class=\"ds-chip ds-chip--accent\">LINE Pay 金流</span><span class=\"ds-status\">已上線營運中</span></div>",
       "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .ds-chip { padding: 6px 13px; border: 1px solid var(--border-dash, #2a3542); border-radius: 999px; background: var(--bg, #0d1117); color: var(--soft, #c3ccd6); font: 400 12.5px 'IBM Plex Mono', monospace; } .ds-chip--accent { border-color: var(--accent, #45d6a8); color: var(--accent, #45d6a8); } .ds-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border: 1px solid var(--accent, #45d6a8); border-radius: 999px; color: var(--accent, #45d6a8); font: 600 11px 'IBM Plex Mono', monospace; } .ds-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #45d6a8); }"
     },
@@ -307,8 +302,8 @@
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "nav",
-      "description": "Column-aligned nav: brand block (logo, name over the mono mint tagline 流程自動化 × 系統開發), Chinese links pushed right, then the mint 聯絡我 pill. A placeholder hexagon stands in for /logo.png here.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"主選單\"><a href=\"#\" class=\"ds-nav-brand\"><svg viewBox=\"0 0 42 42\" width=\"42\" height=\"42\" aria-hidden=\"true\"><path d=\"M21 2 38 11.5v19L21 40 4 30.5v-19z\" fill=\"none\" stroke=\"#45d6a8\" stroke-width=\"2\"/><text x=\"21\" y=\"25\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"12\" font-weight=\"600\" fill=\"#e6edf3\">YZ</text></svg><span class=\"ds-nav-brand-text\"><span class=\"ds-nav-name\">Yuzen Chen</span><span class=\"ds-nav-tag\">流程自動化 × 系統開發</span></span></a><div class=\"ds-nav-links\"><a href=\"#\">案例</a><a href=\"#\">服務</a><a href=\"#\">合作流程</a><a href=\"#\">常見問題</a></div><a href=\"#\" class=\"ds-nav-contact\">聯絡我</a></nav>",
+      "description": "Column-aligned nav: brand block (logo, name over the mono mint tagline 基礎架構 × 資料庫 × 維運), Chinese links (專案, 技術, 合作方式, 關於我, 企業自動化) pushed right, then the mint 聯絡我 pill. A placeholder hexagon stands in for /logo.png here.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"主選單\"><a href=\"#\" class=\"ds-nav-brand\"><svg viewBox=\"0 0 42 42\" width=\"42\" height=\"42\" aria-hidden=\"true\"><path d=\"M21 2 38 11.5v19L21 40 4 30.5v-19z\" fill=\"none\" stroke=\"#45d6a8\" stroke-width=\"2\"/><text x=\"21\" y=\"25\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"12\" font-weight=\"600\" fill=\"#e6edf3\">YZ</text></svg><span class=\"ds-nav-brand-text\"><span class=\"ds-nav-name\">Yuzen Chen</span><span class=\"ds-nav-tag\">基礎架構 × 資料庫 × 維運</span></span></a><div class=\"ds-nav-links\"><a href=\"#\">專案</a><a href=\"#\">技術</a><a href=\"#\">合作方式</a><a href=\"#\">關於我</a><a href=\"#\">企業自動化</a></div><a href=\"#\" class=\"ds-nav-contact\">聯絡我</a></nav>",
       "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; max-width: 1100px; margin: 0 auto; padding: 22px 48px; background: var(--bg, #0d1117); } .ds-nav-brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; } .ds-nav-brand-text { display: flex; flex-direction: column; } .ds-nav-name { font: 700 16px/1.3 'Noto Sans TC', system-ui, sans-serif; color: var(--text, #e6edf3); } .ds-nav-tag { font: 400 12px/1.4 'IBM Plex Mono', monospace; color: var(--accent, #45d6a8); } .ds-nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-left: auto; } .ds-nav-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 15px 'Noto Sans TC', system-ui, sans-serif; color: var(--soft, #c3ccd6); text-decoration: none; } .ds-nav a:focus-visible { outline: 2px solid var(--accent, #45d6a8); outline-offset: 2px; } .ds-nav-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--accent, #45d6a8); color: var(--bg, #0d1117); font: 600 13px 'IBM Plex Mono', monospace; border-radius: 999px; text-decoration: none; }"
     },
     {
@@ -323,7 +318,7 @@
       "name": "Race Panel",
       "kind": "custom",
       "refersTo": "race-segment",
-      "description": "Signature compact race in the hero's right column, in its finished still: static clocks, five-segment bars (manual greys with hatched slow segments, automated mint with the arrival rule), step lists, replay reserved in the head.",
+      "description": "Signature compact race at the top of the 05 企業自動化 section, beside the results, in its finished still: static clocks, five-segment bars (manual greys with hatched slow segments, automated mint with the arrival rule), step lists, replay reserved in the head.",
       "html": "<figure class=\"ds-race\"><figcaption class=\"ds-race-head\"><span class=\"ds-race-cap\">每次對帳，兩種跑法<br>Wama' House 實測<br>縮時：1 秒約 20 分鐘</span><button type=\"button\" class=\"ds-race-replay\" inert>重跑一次</button></figcaption><div class=\"ds-lane\"><div class=\"ds-lane-row\"><span class=\"ds-lane-name\">人工處理</span><span class=\"ds-clock\"><span class=\"ds-clock-num\">2</span><span class=\"ds-clock-unit\">小時</span></span></div><div class=\"ds-bar\"><span class=\"ds-seg\"></span><span class=\"ds-seg ds-seg--slow\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg ds-seg--slow\"></span><span class=\"ds-seg\"></span></div><ol class=\"ds-steps\"><li>匯出明細</li><li>逐筆比對</li><li>找逾時付款</li><li>手動更正</li><li>完成</li></ol></div><div class=\"ds-lane ds-lane--auto\"><div class=\"ds-lane-row\"><span class=\"ds-lane-name\">系統自動</span><span class=\"ds-clock\"><span class=\"ds-clock-num\">20</span><span class=\"ds-clock-unit\">分鐘</span></span></div><div class=\"ds-bar\"><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span><span class=\"ds-seg\"></span></div><ol class=\"ds-steps\"><li>排程啟動</li><li>掃描逾時付款</li><li>向 LINE Pay 查詢</li><li>自動更正</li><li>完成</li></ol></div></figure>",
       "css": ".ds-race { display: flex; flex-direction: column; gap: 22px; max-width: 440px; margin: 0; padding: 28px; background: var(--panel, #151b23); border: 1px solid var(--border, #232b36); border-radius: 18px; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-race-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ds-race-cap { font: 400 13px/1.6 'IBM Plex Mono', monospace; color: var(--muted, #8b96a5); } .ds-race-replay { min-height: 44px; padding: 0 20px; background: none; border: 1px solid var(--accent, #45d6a8); border-radius: 999px; font: 500 13px 'IBM Plex Mono', monospace; color: var(--accent, #45d6a8); } .ds-race-replay[inert] { visibility: hidden; } .ds-lane { display: flex; flex-direction: column; gap: 12px; } .ds-lane + .ds-lane { padding-top: 22px; border-top: 1px solid var(--border, #232b36); } .ds-lane-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .ds-lane-name { font-size: 15px; font-weight: 500; color: var(--soft, #c3ccd6); } .ds-lane--auto .ds-lane-name { font-weight: 700; color: var(--accent, #45d6a8); } .ds-clock { display: inline-flex; align-items: baseline; gap: 4px; color: var(--soft, #c3ccd6); } .ds-lane--auto .ds-clock { color: var(--accent, #45d6a8); } .ds-clock-num { font: 600 30px/1.1 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; } .ds-clock-unit { font: 500 20px/1.1 'Noto Sans TC', system-ui, sans-serif; } .ds-bar { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; } .ds-seg { height: 10px; border-radius: 999px; background: var(--border-hover, #3a4a5c); } .ds-seg--slow { background: repeating-linear-gradient(-45deg, var(--panel, #151b23) 0 8px, #1d2631 8px 16px); box-shadow: inset 0 0 0 1px var(--border-hover, #3a4a5c); } .ds-lane--auto .ds-seg { background: var(--accent, #45d6a8); } .ds-lane--auto .ds-bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; border-radius: 1px; background: var(--accent, #45d6a8); } .ds-steps { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.7; color: var(--soft, #c3ccd6); } .ds-steps li { display: inline-block; } .ds-steps li:not(:last-child)::after { content: '→'; margin: 0 6px; }"
     },
@@ -331,22 +326,30 @@
       "name": "Result Card",
       "kind": "card",
       "refersTo": "result-card",
-      "description": "One of three result cards under the hero; the first counts down 120 → 20, and the markup holds the final figure.",
+      "description": "One of three result cards stacked beside the race in the automation section; the first counts down 120 → 20, and the markup holds the final figure.",
       "html": "<div class=\"ds-result\"><p class=\"ds-result-label\">每次對帳</p><p class=\"ds-result-value\"><span class=\"ds-result-was\">120 →</span><span class=\"ds-result-num\">20</span><span class=\"ds-result-unit\">分鐘</span></p></div>",
       "css": ".ds-result { display: flex; flex-direction: column; gap: 10px; max-width: 320px; padding: 28px; background: var(--panel, #151b23); border: 1px solid var(--border, #232b36); border-radius: 18px; } .ds-result-label { margin: 0; font: 14px 'Noto Sans TC', system-ui, sans-serif; color: var(--muted, #8b96a5); } .ds-result-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 600; } .ds-result-num { font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent, #45d6a8); } .ds-result-unit { font-size: 22px; color: var(--text, #e6edf3); } .ds-result-was { font-size: 22px; color: var(--muted, #8b96a5); }"
     },
     {
-      "name": "Process Track",
+      "name": "Hero Project Board",
       "kind": "custom",
-      "refersTo": "process-marker",
-      "description": "Four steps on a dashed track with mint markers; horizontal on desktop, a vertical timeline at 900px and below.",
-      "html": "<ol class=\"ds-process\"><li><span class=\"ds-pm\"></span><span class=\"ds-pn\">01</span><h3>免費諮詢 15 分鐘</h3></li><li><span class=\"ds-pm\"></span><span class=\"ds-pn\">02</span><h3>需求訪談與流程圖</h3></li><li><span class=\"ds-pm\"></span><span class=\"ds-pn\">03</span><h3>開發與測試</h3></li><li><span class=\"ds-pm\"></span><span class=\"ds-pn\">04</span><h3>上線與維護</h3></li></ol>",
-      "css": ".ds-process { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 32px 28px; list-style: none; background: var(--panel, #151b23); border: 1px solid var(--border, #232b36); border-radius: 18px; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-process::before { content: ''; position: absolute; top: 38px; left: 35px; right: calc((100% - 56px - 72px) / 4 + 21px); border-top: 2px dashed var(--border-hover, #3a4a5c); } .ds-process li { position: relative; } .ds-pm { position: relative; z-index: 1; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent, #45d6a8); margin-bottom: 18px; } .ds-pn { font: 400 12px 'IBM Plex Mono', monospace; color: var(--muted, #8b96a5); } .ds-process h3 { margin: 6px 0 0; font-size: 18px; font-weight: 700; line-height: 1.5; color: var(--text, #e6edf3); word-break: keep-all; }"
+      "refersTo": "panel",
+      "description": "Static slate panel in the hero's right column listing the projects in progress: mono head, then rows split by dashed rules, each with the 進行中 status badge and mono sector, the scope at 20px 700, and an optional mono tag line. Sectors only, never a client name. No motion.",
+      "html": "<aside class=\"ds-board\"><p class=\"ds-board-head\">目前進行中的專案</p><ul class=\"ds-board-list\"><li><span class=\"ds-board-status\">進行中</span><p class=\"ds-board-sector\">大型零售業</p><p class=\"ds-board-scope\">主機服務與資料庫遷移</p><p class=\"ds-board-tags\">SQL Server · Hyper-V · Docker · 遠端作業</p></li><li><span class=\"ds-board-status\">進行中</span><p class=\"ds-board-sector\">律師事務所</p><p class=\"ds-board-scope\">系統開發與架構優化</p></li></ul></aside>",
+      "css": ".ds-board { max-width: 360px; padding: 28px; background: var(--panel, #151b23); border: 1px solid var(--border, #232b36); border-radius: 18px; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-board p { margin: 0; } .ds-board-head { font: 400 13px 'IBM Plex Mono', monospace; color: var(--muted, #8b96a5); } .ds-board-list { margin: 0; padding: 0; list-style: none; } .ds-board-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 20px 0; border-top: 1px dashed var(--border-dash, #2a3542); } .ds-board-list li:first-child { margin-top: 16px; } .ds-board-list li:last-child { padding-bottom: 0; } .ds-board-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border: 1px solid var(--accent, #45d6a8); border-radius: 999px; color: var(--accent, #45d6a8); font: 600 11px 'IBM Plex Mono', monospace; } .ds-board-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #45d6a8); } .ds-board-sector { font: 400 12px 'IBM Plex Mono', monospace; color: var(--muted, #8b96a5); } .ds-board-scope, .ds-board-tags { flex-basis: 100%; } .ds-board-scope { font-size: 20px; font-weight: 700; line-height: 1.45; color: var(--text, #e6edf3); word-break: keep-all; } .ds-board-tags { font: 400 12px/1.7 'IBM Plex Mono', monospace; color: var(--soft, #c3ccd6); word-break: keep-all; }"
+    },
+    {
+      "name": "Engage Terms",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Section 03 合作方式: four parallel terms on one slate panel, a 700 18px title over a muted description. Terms, not steps: no numbers, no track. Four columns on desktop, two by two below 1024px, one stack split by dashed rules on phones.",
+      "html": "<ul class=\"ds-engage\"><li><h3>合作交付</h3><p>可以白牌方式合作，文件與報告使用貴公司的格式和品牌，由貴公司面對客戶。</p></li><li><h3>遠端協作</h3><p>配合公司政策作業。</p></li><li><h3>依專案或人天報價</h3><p>先看專案文件和範圍，再提供工時評估與報價。</p></li><li><h3>技術完整性</h3><p>評估、執行、驗證和交付文件都由我負責處理。</p></li></ul>",
+      "css": ".ds-engage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; margin: 0; padding: 32px 28px; list-style: none; background: var(--panel, #151b23); border: 1px solid var(--border, #232b36); border-radius: 18px; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-engage h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; color: var(--text, #e6edf3); word-break: keep-all; } .ds-engage p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.8; color: var(--muted, #8b96a5); }"
     }
   ],
   "narrative": {
     "northStar": "The Night-Shift Terminal",
-    "overview": "The site reads like a terminal left running after hours: near-black ground, slate panels, mono labels and timing digits, and one mint accent that lights up only where something is finished or can be acted on. It is dense the way a console is dense: thin rules, small mono captions, tabular numbers. The Chinese headlines carry the weight in Noto Sans TC Black. The playfulness is small and physical: the Q and stamp pills tilt two degrees, section numbers are outlined, and primary pills cast a hard mint shadow.\n\nThe world is dark by commitment. The palette in `src/styles/tokens.css` is the brand, and there is no light theme. Depth comes from tone and rules, not soft shadows. Dashed rules mean waiting, unfinished, or parallel; solid rules mean settled. The signature component is the compact race panel in the hero's right column. One real reconciliation runs as two lanes, manual in greys with hatched slow segments and automated in mint with an arrival rule. The results row, case bento, service rows and process track reuse the same panel, hairlines and dashed tracks, so the page reads as one material. The earlier version's 80% headline, terminal prompt, typing animation and tech-stack section are gone; the stack now folds away in the footer.\n\nThe YZ hexagon logo (`/logo.png`, 42px in the nav) is the only brand mark. The share image `public/og.png` (1200×630) is rendered from `scripts/og/og.html` with `npm run og` and must be regenerated when the hero copy changes. Nothing on the site uses emoji. Typographic arrows such as → and ↗ are part of the voice.",
+    "overview": "The site reads like a terminal left running after hours: near-black ground, slate panels, mono labels and timing digits, and one mint accent that lights up only where something is finished or can be acted on. It is dense the way a console is dense: thin rules, small mono captions, tabular numbers. The Chinese headlines carry the weight in Noto Sans TC Black. The playfulness is small and physical: the Q and stamp pills tilt two degrees, section numbers are outlined, and primary pills cast a hard mint shadow.\n\nThe world is dark by commitment. The palette in `src/styles/tokens.css` is the brand, and there is no light theme. Depth comes from tone and rules, not soft shadows. Dashed rules mean waiting, unfinished, or parallel; solid rules mean settled. The hero's right column holds the project board: a static panel listing the projects in progress, sector small and scope large, each with a mint 進行中 pill. The signature animated component is the race panel, which now opens the 05 企業自動化 section: one real reconciliation runs as two lanes, manual in greys with hatched slow segments and automated in mint with an arrival rule. The project cards, skill rows, engage terms, results, case bento and about panel reuse the same panel, hairlines and dashed rules, so the page reads as one material. The earlier version's 80% headline, terminal prompt, typing animation and tech-stack section are gone; the stack now folds away in the footer.\n\nThe YZ hexagon logo (`/logo.png`, 42px in the nav) is the only brand mark. The share image `public/og.png` (1200×630) is rendered from `scripts/og/og.html` with `npm run og` and must be regenerated when the hero copy changes. Nothing on the site uses emoji. Typographic arrows such as → and ↗ are part of the voice.",
     "keyCharacteristics": [
       "Near-black ground (#0d1117), slate panels, a single mint accent.",
       "Two families: Noto Sans TC for language, IBM Plex Mono for labels, taglines, and numbers.",
@@ -358,7 +361,7 @@
     "rules": [
       {
         "name": "The Mint Means Done Rule",
-        "body": "Inside the race panel, the process track, and any future lane diagram, mint marks the automated or finished state and nothing else. Manual and in-progress work stays in the greys. Elsewhere mint is the one action colour. A second accent hue never appears outside the explainers.",
+        "body": "Inside the race panel and any future lane diagram, mint marks the automated or finished state and nothing else. Manual and in-progress work stays in the greys. Elsewhere mint is the one action colour. A second accent hue never appears outside the explainers.",
         "section": "colors"
       },
       {

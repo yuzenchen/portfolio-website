@@ -1,0 +1,46 @@
+---
+const skills = [
+  {
+    title: '遷移與升級',
+    desc: '主機、虛擬化平台與服務的搬遷和升級，從盤點、規劃到切換、驗證。',
+    chips: ['Hyper-V', 'VMware', 'Docker', 'Windows / Linux'],
+  },
+  {
+    title: '資料庫',
+    desc: '資料庫的搬遷與升級。',
+    chips: ['SQL Server'],
+  },
+  {
+    title: '網路與負載平衡',
+    desc: '機房網路、負載平衡、CDN 與 DNS 的規劃和建置。',
+    chips: ['F5', 'Nginx', 'CDN', 'DNS', 'VPN', 'SSL'],
+  },
+  {
+    title: '監控與自動化維運',
+    desc: '建立監控與告警，把部署和例行維運改為自動執行。',
+    chips: ['CI/CD', 'Ansible', 'Terraform', 'ELK', 'Grafana'],
+  },
+  {
+    title: '雲端與資安',
+    desc: '雲端與地端資源的整合和成本規劃，以及資安防護的導入。',
+    chips: ['AWS', 'Azure', 'GCP', 'WAF', 'DDoS 防護', 'SIEM'],
+  },
+];
+---
+<section id="skills">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2>我能補上的技術</h2>
+  </div>
+  <ul class="svc-lanes">
+    {skills.map(({ title, desc, chips }) => (
+      <li class="svc-lane">
+        <h3 class="svc-title">{title}</h3>
+        <p class="svc-desc">{desc}</p>
+        <ul class="svc-stations">
+          {chips.map((c) => <li><span>{c}</span></li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>

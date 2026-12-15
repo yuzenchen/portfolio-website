@@ -2,10 +2,10 @@
 const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
 
 const services = [
-  { value: 'web-development', label: '網站開發' },
-  { value: 'consulting', label: '技術諮詢' },
-  { value: 'automation', label: '自動化流程' },
-  // The field is required, so anyone unsure which of the three fits — or with
+  { value: 'si-project', label: 'SI 專案合作' },
+  { value: 'automation', label: '流程自動化' },
+  { value: 'web-development', label: '系統開發' },
+  // The field is required, so anyone unsure which of these fits — or with
   // something else entirely — needs a way through to the message box.
   { value: 'other', label: '其他' },
 ];
@@ -19,9 +19,9 @@ const lineMessageUrl = 'https://line.me/R/oaMessage/%40732byypo';
 <section id="contact">
   <div class="contact-card">
     <span class="contact-stamp">06 / 聯絡</span>
-    <h2>公司裡有哪件事，每天都在重複做？</h2>
-    <p>告訴我，我免費幫您評估能不能自動化、能省下多少時間。一個工作天內回覆。</p>
-    <a href="#contact" class="contact-mail" data-booking>免費諮詢 15&nbsp;分鐘</a>
+    <h2>手上有專案<wbr />需要技術支援？</h2>
+    <p>把專案範圍或文件給我，我先評估能不能接、需要多少工時。一個工作天內回覆。</p>
+    <a href="#contact" class="contact-mail" data-booking>洽談合作</a>
     <div class="contact-github">
       <a href="mailto:mail@yuzen.tw">mail@yuzen.tw</a>
     </div>
@@ -35,6 +35,7 @@ const lineMessageUrl = 'https://line.me/R/oaMessage/%40732byypo';
         </a>
       </div>
     </div>
+    <p class="contact-alt">想做企業自動化？一樣可以從這裡聯絡，我免費幫您評估。</p>
   </div>
 </section>
 

@@ -1,0 +1,49 @@
+---
+/**
+ * Projects in progress with SI vendors. Confidential: sectors only, never a
+ * client, vendor, or project name.
+ */
+const projects: { title: string; text: string; role: string; tags: string[] }[] = [
+  {
+    title: '大型零售業｜主機服務與資料庫遷移',
+    text: '與 SI 廠商合作。將既有主機上的容器服務與多個 SQL 資料庫遷移到 Hyper-V 虛擬化環境，TB 級資料量，全程透過 VPN 遠端作業。',
+    role: '現況盤點、遷移規劃與執行、驗證。',
+    tags: ['SQL Server', 'Hyper-V', 'Docker', '遠端作業'],
+  },
+  {
+    title: '律師事務所｜系統開發與架構優化',
+    text: '為律師事務所開發內部系統，並優化既有架構。',
+    role: '系統開發、架構優化。',
+    tags: [],
+  },
+];
+---
+<section id="projects">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2>合作專案</h2>
+  </div>
+
+  <div class="proj-grid">
+    {projects.map(({ title, text, role, tags }) => (
+      <article class="proj-card">
+        <div class="proj-card-head">
+          <h3>{title}</h3>
+          <span class="case-status">進行中</span>
+        </div>
+        <p class="proj-card-text">{text}</p>
+        <dl class="proj-role">
+          <dt class="ba-label">我負責</dt>
+          <dd class="ba-text">{role}</dd>
+        </dl>
+        {tags.length > 0 && (
+          <div class="proj-tags">
+            {tags.map((tag) => <span>{tag}</span>)}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+
+  <p class="proj-note">因保密約定，進行中的專案不列出客戶名稱。</p>
+</section>

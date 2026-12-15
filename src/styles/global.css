@@ -69,7 +69,7 @@ nav {
 }
 
 /* Same column as the hero and sections, so the brand lines up with the h1
-   and the contact pill with the race panel's right edge. */
+   and the contact pill with the project board's right edge. */
 .nav-inner {
   display: flex;
   flex-wrap: wrap;
@@ -138,7 +138,7 @@ nav {
   border-radius: var(--r-pill);
 }
 
-/* ── Hero: copy beside the race ───────────────────────────────────── */
+/* ── Hero: copy beside the project board ──────────────────────────── */
 .hero {
   position: relative;
   z-index: 2;
@@ -149,17 +149,18 @@ nav {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
   gap: 48px;
   align-items: center;
 }
 
-/* Each line is ten glyphs and must never wrap inside itself. Below 1024px
-   the copy has the full content width, so the size tracks the viewport;
-   beside the race it tracks the copy column (see the 1024px query). */
+/* The long line ("SI " plus twelve glyphs, about 13.2em) must never wrap
+   inside itself. Below 1024px the copy has the full content width, so the
+   size tracks the viewport; beside the board it tracks the copy column (see
+   the 1024px query). */
 .hero h1 {
   margin: 0;
-  font-size: clamp(26px, 8.5vw, 52px);
+  font-size: clamp(20px, 6.4vw, 52px);
   font-weight: 900;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -180,6 +181,9 @@ nav {
   line-height: 1.8;
   color: var(--soft);
   text-wrap: pretty;
+  /* Break at punctuation and spaces, never inside a term (經驗, 維運) */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero-actions {
@@ -219,8 +223,79 @@ nav {
   border-bottom-color: var(--accent);
 }
 
-/* The race: one panel, two lanes, five steps each. Mint only ever means
-   "automated"; the manual lane stays in the greys. The clocks are static. */
+/* Projects in progress: a static board in the race panel's surface, rows
+   split by the dashed rule used across the page. Sector small, scope big. */
+.hero-board {
+  min-width: 0;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+
+.hero-board-head {
+  margin: 0;
+  font: 400 13px var(--font-mono);
+  color: var(--muted);
+}
+
+.hero-board-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-board-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 20px 0;
+  border-top: 1px dashed var(--border-dash);
+}
+
+.hero-board-item:first-child {
+  margin-top: 16px;
+}
+
+.hero-board-item:last-child {
+  padding-bottom: 0;
+}
+
+.hero-board-item p {
+  margin: 0;
+}
+
+.hero-board-sector {
+  font: 400 12px var(--font-mono);
+  color: var(--muted);
+}
+
+.hero-board-scope,
+.hero-board-tags {
+  flex-basis: 100%;
+}
+
+.hero-board-scope {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.hero-board-tags {
+  font: 400 12px/1.7 var(--font-mono);
+  text-wrap: balance;
+  color: var(--soft);
+  /* Wraps between tags, never inside one (遠端作業) */
+  word-break: keep-all;
+}
+
+/* The race (automation section): one panel, two lanes, five steps each.
+   Mint only ever means "automated"; the manual lane stays in the greys.
+   The clocks are static. */
 .race {
   display: flex;
   flex-direction: column;
@@ -425,21 +500,31 @@ nav {
   visibility: hidden;
 }
 
-/* ── Results ──────────────────────────────────────────────────────── */
+/* ── Automation demo: the race beside the results ────────────────── */
+.auto-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+/* The three cards stack beside the race and share its height */
 .results {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 40px;
-  padding: 0 var(--pad-x);
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  margin: 0;
 }
 
 .result {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 10px;
   min-width: 0;
-  padding: 28px;
+  padding: 22px 28px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
@@ -534,23 +619,14 @@ section {
   margin: 0 auto;
 }
 
-#case {
-  padding: 50px var(--pad-x) 20px;
+#projects {
+  padding: 50px var(--pad-x) 30px;
 }
 
-#services {
-  padding: 60px var(--pad-x) 30px;
-}
-
-#process {
-  padding: 60px var(--pad-x) 30px;
-}
-
-#about {
-  padding: 60px var(--pad-x) 30px;
-}
-
-#faq {
+#skills,
+#engage,
+#about,
+#automation {
   padding: 60px var(--pad-x) 30px;
 }
 
@@ -578,20 +654,65 @@ section {
   font-weight: 900;
 }
 
+/* ── Projects in progress ─────────────────────────────────────────── */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.proj-card-head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+.proj-card-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--soft);
+}
+
+.proj-role {
+  margin: 0;
+}
+
+.proj-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.proj-card-head h3,
+.proj-card-text,
+.proj-note {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* ── Case study ───────────────────────────────────────────────────── */
-/* Title first; the live status rides at the end of the title line */
-.case-title {
+/* Title first; the status rides at the end of the title line (the case
+   study and the project cards). */
+.case-title,
+.proj-card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  margin-bottom: 10px;
 }
 
-.case-title h3 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 900;
+.case-title {
+  margin-bottom: 10px;
 }
 
 .case-status {
@@ -640,12 +761,16 @@ section {
   margin-top: 16px;
 }
 
-.bento-card {
+.bento-card,
+.proj-card {
   min-width: 0;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
   padding: 28px;
+}
+
+.bento-card {
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -852,7 +977,7 @@ section {
 
 /* Case copy breaks only at punctuation and spaces, never inside a word
    (完成, 另外查, 電商); anywhere is the fallback for a clause that cannot fit. */
-.case-title h3,
+.auto-title,
 .case-lead,
 .bento-card p,
 .ba-text,
@@ -862,19 +987,8 @@ section {
 }
 
 /* ── Other work ───────────────────────────────────────────────────── */
-.others {
-  position: relative;
-  z-index: 2;
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 40px var(--pad-x) 0;
-}
-
-.others-title {
-  margin: 0 0 18px;
-  font: 400 13px var(--font-mono);
-  color: var(--faint);
-}
+/* An automation subsection like .auto-block; see there for the spacing and
+   the heading style it shares. */
 
 .other {
   display: flex;
@@ -951,7 +1065,7 @@ section {
   color: var(--muted);
 }
 
-/* ── Services: three lanes on one track ──────────────────────────── */
+/* ── Skills and automation services: lanes on one track ──────────── */
 .svc-lanes {
   margin: 0;
   padding: 4px 28px;
@@ -1023,17 +1137,16 @@ section {
   white-space: nowrap;
 }
 
-/* ── Process: four steps on one track ────────────────────────────── */
-/* The markers and dashed track echo the hero's race lanes. */
-.process-panel {
+/* ── Engage: four terms, side by side ─────────────────────────────── */
+/* Parallel terms, not steps: no numbers, no track between them. */
+.engage-panel {
   padding: 32px 28px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
 }
 
-.process-steps {
-  position: relative;
+.engage-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
@@ -1043,74 +1156,101 @@ section {
   list-style: none;
 }
 
-/* One track behind all markers, first centre to last centre: each marker
-   sits at the left of its column, so its centre is 7px in, and the last
-   one's centre is one column width (less 7px) short of the right edge. */
-.process-steps::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 7px;
-  right: calc((100% - 3 * 24px) / 4 - 7px);
-  border-top: 2px dashed var(--border-hover);
-}
-
-.process-step {
-  position: relative;
+.engage-item {
   min-width: 0;
 }
 
-.process-marker {
-  position: relative;
-  z-index: 1;
-  display: block;
-  box-sizing: border-box;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.process-body {
-  margin-top: 18px;
-}
-
-.process-num {
-  display: block;
-  font: 400 12px var(--font-mono);
-  color: var(--muted);
-}
-
-.process-title {
-  margin: 6px 0 0;
+.engage-title {
+  margin: 0;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--text);
 }
 
-.process-desc {
+.engage-desc {
   margin: 8px 0 0;
   font-size: 14.5px;
   line-height: 1.8;
   color: var(--muted);
 }
 
-.process-title,
-.process-desc {
+.engage-title {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-.btn-primary.process-cta {
-  margin-top: 16px;
-  padding: 10px 20px;
-  font-size: 14px;
+/* Four narrow columns: keep-all would push whole clauses down and strand
+   short tails, so the copy breaks normally and lets pretty even the rag. */
+.engage-desc {
+  word-break: normal;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+/* ── Automation: one section, tight subsections ───────────────────── */
+#automation .sec-head {
+  margin-bottom: 20px;
+}
+
+.auto-lead {
+  max-width: 40em;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--soft);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Every subsection (and the other-work list) opens on the same dashed rule
+   and spacing, under a heading of the same size. */
+.auto-block,
+.others {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px dashed var(--border-dash);
+}
+
+.auto-title,
+.others-title {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.case-title .auto-title {
+  margin: 0;
+}
+
+/* One line of steps; each arrow trails its step, so wrapping on a phone
+   never starts a line with one. */
+.auto-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.auto-flow li {
+  white-space: nowrap;
+}
+
+.auto-flow-arrow {
+  margin: 0 12px;
+  color: var(--accent);
 }
 
 /* ── About: headshot beside the bio ───────────────────────────────── */
-/* Same panel as the process track; the photo is a fixed column. */
+/* Same panel as the engage terms; the photo is a fixed column. */
 .about-panel {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -1527,6 +1667,12 @@ section {
   color: var(--faint);
 }
 
+/* The automation route, quietly, at the foot of the card */
+.contact-card .contact-alt {
+  margin: 22px 0 0;
+  font-size: 13px;
+}
+
 /* LINE: a secondary route under the email. Desktop pairs the button with an
    add-friend QR; phones drop the QR (they are the device that would scan it). */
 .contact-line {
@@ -1914,11 +2060,12 @@ footer {
 }
 
 /* ── Responsive ───────────────────────────────────────────────────── */
-/* Two columns from 1024px: the h1 sizes from the copy column (1.15 / 2 of
-   the content width less the 48px gap), so each ten-glyph line always fits. */
+/* Two columns from 1024px: the h1 sizes from the copy column (1.3 / 2 of
+   the content width less the 48px gap), so the ~13.1em line always fits,
+   with room for a classic scrollbar inside 100vw. */
 @media (min-width: 1024px) {
   .hero h1 {
-    font-size: clamp(40px, (min(100vw, var(--page-max)) - 2 * var(--pad-x) - 48px) * 0.056, 52px);
+    font-size: clamp(36px, (min(100vw, var(--page-max)) - 2 * var(--pad-x) - 48px) * 0.047, 52px);
   }
 }
 
@@ -1928,8 +2075,15 @@ footer {
     gap: 0;
   }
 
-  .race {
+  .hero-board {
     margin-top: 32px;
+  }
+
+  /* Four terms need about 1000px before titles start breaking inside
+     words, so they pair up below that. */
+  .engage-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
   }
 }
 
@@ -1949,66 +2103,20 @@ footer {
   }
 }
 
-/* Four process columns need about 900px before step titles start
-   breaking inside words, so the timeline goes vertical earlier. */
-@media (max-width: 900px) {
-  .process-panel {
-    padding: 22px 20px;
-  }
-
-  .process-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .process-steps::before {
-    display: none;
-  }
-
-  .process-step {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    column-gap: 14px;
-    align-items: start;
-    padding-bottom: 24px;
-  }
-
-  .process-step:last-child {
-    padding-bottom: 0;
-  }
-
-  .process-step:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 7px;
-    bottom: -7px;
-    left: 11px;
-    border-left: 2px dashed var(--border-hover);
-  }
-
-  .process-marker {
-    justify-self: center;
-  }
-
-  .process-body {
-    margin-top: 0;
-  }
-
-  .process-num {
-    line-height: 14px;
-  }
-}
-
 @media (max-width: 768px) {
   /* On a phone, keep-all leaves body copy ragged (it breaks only at
      punctuation), so body text breaks between characters again; strict
      line breaking still keeps 。，、： from starting a line. Headings stay
      on keep-all. */
+  .hero-desc,
   .case-lead,
   .bento-card p,
   .ba-text,
+  .proj-card-text,
+  .proj-note,
   .svc-desc,
-  .process-desc,
+  .engage-desc,
+  .auto-lead,
   .about-text,
   .about-highlights li,
   .about-foot,
@@ -2040,25 +2148,61 @@ footer {
     padding: 28px var(--pad-x-sm) 0;
   }
 
+  .hero-board,
   .race {
     padding: 22px;
   }
 
-  .results {
+  .auto-demo {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: 28px;
-    padding: 0 var(--pad-x-sm);
   }
 
-  #case,
-  #services,
-  #process,
+  .results {
+    grid-auto-rows: auto;
+  }
+
+  #projects,
+  #skills,
+  #engage,
   #about,
-  #faq,
-  #contact,
-  .others {
+  #automation,
+  #contact {
     padding-left: var(--pad-x-sm);
     padding-right: var(--pad-x-sm);
+  }
+
+  .proj-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proj-card {
+    padding: 22px 20px;
+  }
+
+  .engage-panel {
+    padding: 22px 20px;
+  }
+
+  .engage-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .engage-item + .engage-item {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border-dash);
+  }
+
+  .auto-block,
+  .others {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
+  .auto-title,
+  .others-title {
+    font-size: 21px;
   }
 
   .sec-num {
@@ -2100,11 +2244,9 @@ footer {
     padding: 22px 0;
   }
 
-  /* Process becomes a vertical timeline: marker column on the left, a
-     dashed line from each marker's centre down to the next one's. */
-  /* The services heading is one phrase (我能幫您做什麼): keep it whole
+  /* The skills heading is one phrase (我能補上的技術): keep it whole
      instead of splitting it across lines. */
-  #services .sec-head h2 {
+  #skills .sec-head h2 {
     word-break: keep-all;
   }
 

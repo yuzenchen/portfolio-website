@@ -89,8 +89,57 @@ async function main() {
     expect(body.includes('Yuzen Chen'), 'page contains "Yuzen Chen"');
     expect(body.includes('/logo.png'), 'nav logo rendered');
     expect(body.includes('aria-label="主選單"'), 'main nav rendered');
-    expect(body.includes('流程自動化 × 系統開發'), 'nav tagline rendered');
-    expect(body.includes('data-race'), 'hero race track rendered');
+    expect(body.includes('基礎架構 × 資料庫 × 維運'), 'nav tagline rendered');
+    for (const id of ['projects', 'skills', 'engage', 'about', 'automation']) {
+      expect(
+        body.includes(`href="#${id}"`) && body.includes(`id="${id}"`),
+        `nav anchor #${id} has a matching section`,
+      );
+    }
+    expect(body.includes('專案缺技術人力的那一段'), 'h1 pitch rendered');
+    expect(body.includes('hero-board'), 'hero project board rendered');
+    {
+      const boardStart = body.indexOf('class="hero-board"');
+      const boardEnd = body.indexOf('</aside>', boardStart);
+      const board = boardStart >= 0 && boardEnd > boardStart ? body.slice(boardStart, boardEnd) : '';
+      expect((board.match(/進行中<\/span>/g) ?? []).length === 2, 'hero board shows two 進行中 pills');
+    }
+    expect(
+      body.includes('id="projects"') &&
+        body.includes('大型零售業｜主機服務與資料庫遷移') &&
+        body.includes('律師事務所｜系統開發與架構優化') &&
+        (body.match(/class="proj-card"/g) ?? []).length === 2,
+      'projects section renders both cards',
+    );
+    expect(body.includes('因保密約定'), 'projects confidentiality note rendered');
+    expect(
+      ['遷移與升級', '資料庫', '網路與負載平衡', '監控與自動化維運', '雲端與資安'].every((t) =>
+        body.includes(`<h3 class="svc-title">${t}</h3>`),
+      ),
+      'all five skills rendered',
+    );
+    expect(
+      ['合作交付', '遠端協作', '依專案或人天報價', '技術完整性'].every((t) =>
+        body.includes(`<h3 class="engage-title">${t}</h3>`),
+      ),
+      'all four engagement terms rendered',
+    );
+    expect(body.includes('主要與 SI 廠商合作'), 'about copy names SI vendors as the main partners');
+    expect(body.includes('不是 SI 廠商'), 'automation lead rendered');
+    {
+      // The race, results, case study and FAQ all moved into the automation
+      // section; check they sit between its opening and the contact section.
+      const autoStart = body.indexOf('id="automation"');
+      const autoEnd = body.indexOf('id="contact"');
+      const inAuto = (needle) => {
+        const i = body.indexOf(needle);
+        return autoStart >= 0 && autoEnd > autoStart && i > autoStart && i < autoEnd;
+      };
+      for (const needle of ['id="case"', 'id="faq"', 'data-race', 'data-countdown']) {
+        expect(inAuto(needle), `${needle} lives inside the automation section`);
+      }
+    }
+    expect(body.includes('data-race'), 'race track rendered');
     expect((body.match(/data-lane /g) ?? []).length === 2, 'both race lanes rendered');
     expect(body.includes('人工處理') && body.includes('系統自動'), 'race lanes labelled');
     expect(body.includes('人工介入') && body.includes('鍵產出'), 'results row rendered');
@@ -105,12 +154,11 @@ async function main() {
     expect(body.includes('umimididi.com'), 'live-site link rendered');
     expect(body.includes('其他作品'), 'other work rendered');
     expect(body.includes('SECURITY'), 'cve category badge rendered');
-    expect(body.includes('我能幫您做什麼'), 'services section rendered');
-    expect(body.includes('id="process"') && body.includes('合作流程'), 'process section rendered');
+    expect(body.includes('服務項目'), 'automation services rendered');
+    expect(!body.includes('id="process"') && body.includes('合作流程'), 'one-line process rendered (no process section)');
     expect(body.includes('id="about"') && body.includes('關於我'), 'about section rendered');
     expect(body.includes('src="/about-yuzen.webp"'), 'about headshot rendered');
     expect(body.includes('href="https://www.linkedin.com/in/yuzen-chen-a82149167/"'), 'linkedin link rendered');
-    expect(body.includes('href="#about"'), 'nav links to about');
     expect(body.includes('stack-details'), 'footer tech stack rendered');
     expect(body.includes('綠界科技 ECPay'), 'local logistics chip rendered');
     expect(body.includes('id="faq"'), 'faq section rendered');
@@ -124,7 +172,9 @@ async function main() {
     // off or reduced motion on still gets a finished diagram.
     expect(body.includes('自動開立發票') && body.includes('已開立'), 'order flow settled state rendered');
     expect(body.includes('API 服務已恢復正常'), 'monitoring settled state rendered');
-    expect(body.includes('公司裡有哪件事，每天都在重複做'), 'contact card rendered');
+    expect(body.includes('手上有專案') && body.includes('需要技術支援？'), 'contact heading rendered');
+    expect(body.includes('想做企業自動化？'), 'contact automation line rendered');
+    expect(body.includes('洽談合作'), 'contact button says 洽談合作');
     expect((body.match(/data-booking/g) ?? []).length >= 2, 'at least two booking triggers rendered');
     expect(
       body.includes('href="https://line.me/R/oaMessage/%40732byypo"'),
@@ -147,22 +197,25 @@ async function main() {
         '/ 從零到上線',
         '/ 三件事，做到好',
         '/ 發案前先問清楚',
+        'SI 專案缺技術人力',
+        '公司裡有哪件事',
       ].some((t) => body.includes(t)),
       'removed copy is gone',
     );
     expect(body.includes('寄件單'), 'case copy says 寄件單');
-    expect(body.includes('開發期間您可以隨時上線試用'), 'process step 03 description rendered');
     expect(
       body.includes('訪談後您會拿到') && body.includes('監控會比您先發現'),
       'faq figcaptions address the reader as 您',
     );
     expect(body.includes('id="booking-dialog"'), 'booking dialog rendered');
     expect(
-      ['web-development', 'consulting', 'automation', 'other'].every((v) =>
+      ['si-project', 'automation', 'web-development', 'other'].every((v) =>
         body.includes(`<option value="${v}">`),
       ),
       'all service types offered',
     );
+    expect(!body.includes('value="consulting"'), 'consulting option removed');
+    expect(body.includes('基礎架構、資料庫與維運的技術合作'), 'meta title rendered');
     expect(/href="\/_astro\/[^"]+\.css"/.test(body), 'fingerprinted CSS asset linked');
     // The page's client script is small enough that Astro may
     // inline it rather than emit a fingerprinted file — accept either.
