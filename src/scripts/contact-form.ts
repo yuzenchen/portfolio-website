@@ -88,7 +88,7 @@ export function initContactForm(): void {
     }
 
     const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    const originalText = submitBtn?.textContent ?? '送出預約';
+    const originalText = submitBtn?.textContent ?? '送出';
     if (submitBtn) {
       submitBtn.textContent = '送出中...';
       submitBtn.disabled = true;
@@ -103,7 +103,7 @@ export function initContactForm(): void {
       if (resp.ok) {
         form.reset();
         dialog.close();
-        showNotification('已收到您的預約，我會盡快回覆', 'success');
+        showNotification('已收到您的需求，我會在一個工作天內回覆', 'success');
       } else {
         setStatus('送出失敗，請稍後再試，或直接寄信到 mail@yuzen.tw。');
       }

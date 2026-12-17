@@ -1835,6 +1835,7 @@ button.contact-mail:disabled {
   font-size: 13.5px;
   color: var(--muted);
   text-align: center;
+  text-wrap: balance;
 }
 
 .booking-actions {

@@ -42,9 +42,9 @@ const lineMessageUrl = 'https://line.me/R/oaMessage/%40732byypo';
 <dialog id="booking-dialog" class="booking" aria-labelledby="booking-title">
   <form id="contact-form" action={formspreeEndpoint} method="POST" class="booking-panel" novalidate>
     <button type="button" class="booking-close" data-close-dialog aria-label="關閉"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
-    <span class="booking-stamp">15 min / free</span>
-    <h2 id="booking-title">預約免費技術諮詢</h2>
-    <p class="booking-lead">留下聯絡方式與需求，我會安排時間與您聊聊。</p>
+    <span class="booking-stamp">reply / 1 workday</span>
+    <h2 id="booking-title">洽談合作</h2>
+    <p class="booking-lead">留下聯絡方式與專案需求，我會在一個工作天內回覆。</p>
 
     <div class="form-grid">
       <div class="form-group">
@@ -74,7 +74,7 @@ const lineMessageUrl = 'https://line.me/R/oaMessage/%40732byypo';
     <p class="form-status" data-form-status role="alert" hidden></p>
 
     <div class="booking-actions">
-      <button type="submit" class="contact-mail">送出預約</button>
+      <button type="submit" class="contact-mail">送出</button>
       <button type="button" class="booking-cancel" data-close-dialog>取消</button>
     </div>
   </form>
