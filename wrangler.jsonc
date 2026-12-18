@@ -1,0 +1,10 @@
+// Cloudflare Workers static-assets config. The production deploy
+// (`wrangler deploy`) can infer this for Astro, but branch preview builds run
+// `wrangler versions upload`, which does not, and fail without this file.
+{
+  "name": "portfolio-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
